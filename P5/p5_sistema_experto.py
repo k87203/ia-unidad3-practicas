@@ -14,6 +14,7 @@
 #   Explicación           -> como() y self.traza
 #   Interfaz              -> interfaz() y el diccionario PREGUNTAS
 import sys
+import unicodedata
 
 # ---------------------------------------------------------------------------
 # Base de conocimiento: (id, condiciones, conclusión, FC de la regla, prioridad)
@@ -142,11 +143,17 @@ class SistemaExperto:
         return lineas
 
 
+def normalizar(texto):
+    """Minúsculas y sin acentos ni espacios extra: «Sí» -> «si», «Pequeño» -> «pequeno»."""
+    sin_acentos = unicodedata.normalize("NFD", texto.strip().lower())
+    return "".join(c for c in sin_acentos if unicodedata.category(c) != "Mn")
+
+
 def preguntar_usuario(atr):
     """Pregunta por consola y repite hasta recibir una opción válida."""
     texto, opciones = PREGUNTAS[atr]
     while True:
-        resp = input(f"  ? {texto} ({'/'.join(opciones)}): ").strip().lower()
+        resp = normalizar(input(f"  ? {texto} ({'/'.join(opciones)}): "))
         if resp in opciones:
             return resp
         print(f"    Respuesta no válida. Opciones: {', '.join(opciones)}")
@@ -203,7 +210,11 @@ def main():
             interfaz(preguntar_fijo(respuestas))
     else:
         print("Asesor de técnicas de IA · responde con una de las opciones entre paréntesis.")
-        interfaz(preguntar_usuario)
+        try:
+            interfaz(preguntar_usuario)
+        except (EOFError, KeyboardInterrupt):   # Ctrl+C, Ctrl+Z o fin de la entrada
+            print("\nSesión terminada sin completar las preguntas.")
+            sys.exit(1)
 
 
 if __name__ == "__main__":
