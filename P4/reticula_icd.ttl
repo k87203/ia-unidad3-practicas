@@ -1,0 +1,74 @@
+@prefix icd: <http://example.org/reticula-icd#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+icd:AdquisicionDatos a icd:AsignaturaEspecialidad ;
+    icd:desarrolla icd:IntegrarFuentesDatos .
+
+icd:DocenteAprendizajeProfundo icd:imparte icd:AprendizajeProfundo .
+
+icd:JoseIsraelCampero rdfs:label "José Israel Campero Domínguez" ;
+    icd:imparte icd:InteligenciaArtificial .
+
+icd:desarrolla a owl:ObjectProperty ;
+    rdfs:domain icd:Asignatura ;
+    rdfs:range icd:Competencia .
+
+icd:imparte a owl:ObjectProperty ;
+    rdfs:domain icd:Docente ;
+    rdfs:range icd:Asignatura .
+
+icd:tienePrerrequisito a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:domain icd:Asignatura ;
+    rdfs:range icd:Asignatura .
+
+icd:tieneUnidad a owl:ObjectProperty ;
+    rdfs:domain icd:Asignatura ;
+    rdfs:range icd:Unidad .
+
+icd:AlgebraLineal a icd:AsignaturaBasica .
+
+icd:AprendizajeAutomatico a icd:AsignaturaEspecialidad ;
+    icd:desarrolla icd:EntrenarModelosPredictivos ;
+    icd:tienePrerrequisito icd:AlgebraLineal,
+        icd:ProbabilidadEstadistica .
+
+icd:AprendizajeProfundo a icd:AsignaturaEspecialidad ;
+    icd:desarrolla icd:DisenarRedesNeuronales ;
+    icd:tienePrerrequisito icd:AprendizajeAutomatico .
+
+icd:CalculoDiferencial a icd:AsignaturaBasica .
+
+icd:CalculoIntegral a icd:AsignaturaBasica ;
+    icd:tienePrerrequisito icd:CalculoDiferencial .
+
+icd:Competencia a owl:Class .
+
+icd:Docente a owl:Class .
+
+icd:EstructurasDatos a icd:AsignaturaEspecialidad ;
+    icd:tienePrerrequisito icd:FundamentosProgramacion .
+
+icd:FundamentosProgramacion a icd:AsignaturaBasica .
+
+icd:InteligenciaArtificial a icd:AsignaturaEspecialidad ;
+    icd:desarrolla icd:RepresentarConocimientoLPO ;
+    icd:tienePrerrequisito icd:EstructurasDatos ;
+    icd:tieneUnidad icd:Unidad3RepresentacionConocimiento .
+
+icd:ProbabilidadEstadistica a icd:AsignaturaBasica ;
+    icd:tienePrerrequisito icd:CalculoIntegral .
+
+icd:Unidad a owl:Class .
+
+icd:Unidad3RepresentacionConocimiento rdfs:label "Unidad 3 · Representación del conocimiento y razonamiento" .
+
+icd:AsignaturaBasica a owl:Class ;
+    rdfs:subClassOf icd:Asignatura .
+
+icd:AsignaturaEspecialidad a owl:Class ;
+    rdfs:subClassOf icd:Asignatura .
+
+icd:Asignatura a owl:Class .
+
